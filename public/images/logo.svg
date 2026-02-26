@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="bubbleGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e4976"/>
+      <stop offset="100%" stop-color="#163d63"/>
+    </linearGradient>
+    <linearGradient id="arrowGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#4ade80"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <!-- Speech bubble with brighter blue -->
+  <path d="M32 6C17.6 6 6 15.6 6 27.5c0 6.8 3.8 12.8 9.6 16.7L12 52l10.4-5.2c3 .9 6.2 1.4 9.6 1.4 14.4 0 26-9.6 26-21.5S46.4 6 32 6z" fill="url(#bubbleGrad)" stroke="rgba(34,197,94,0.25)" stroke-width="1"/>
+  <!-- Arrow with glow -->
+  <g filter="url(#glow)">
+    <path d="M24 38L40 18" stroke="url(#arrowGrad)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M33 16L41 18L39 26" stroke="url(#arrowGrad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  </g>
+  <!-- Dots -->
+  <circle cx="22" cy="30" r="2.2" fill="#4ade80" opacity="0.95"/>
+  <circle cx="27" cy="35" r="1.8" fill="#4ade80" opacity="0.8"/>
+  <circle cx="20" cy="36" r="1.5" fill="#4ade80" opacity="0.6"/>
+  <circle cx="26" cy="28" r="1.5" fill="#4ade80" opacity="0.7"/>
+</svg>

@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PingIt - Campus Issue? Ping It. Solved.">
+    <title>PingIt — Campus Issue? Ping It. Solved.</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/components.css">
+    <link rel="stylesheet" href="/css/extras.css">
+    <link rel="stylesheet" href="/css/landing.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+</head>
+
+<body>
+    <div class="bg-animation"></div>
+    <div class="toast-container" id="toastContainer"></div>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p>Loading...</p>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar" style="display:none">
+        <a href="#" class="navbar-brand" onclick="return false;">
+            <img src="/images/logo.svg" alt="PingIt" class="logo-icon"
+                style="width:38px;height:38px;border-radius:0;background:none;font-size:inherit">
+            <div>
+                <div class="brand-text">PingIt</div>
+                <div class="brand-sub">Campus Issue? Ping It. Solved.</div>
+            </div>
+        </a>
+        <div class="nav-links" id="navLinks"></div>
+        <div class="nav-user" id="navUser" style="display:none;">
+            <div class="user-avatar" id="userAvatar" onclick="showView('viewProfile')" style="cursor:pointer"
+                title="View Profile"></div>
+            <button class="btn-logout" id="btnLogout" onclick="handleLogout()"><i class="ph ph-sign-out"></i>
+                Logout</button>
+        </div>
+    </nav>
+
+    <!-- ========== LANDING PAGE ========== -->
+    <div class="view" id="viewLanding">
+        <div class="landing-page">
+            <div class="landing-brand-header">
+                <img src="/images/logo.svg" alt="PingIt Logo" class="landing-logo-img">
+                <span class="landing-brand-name-large">PingIt</span>
+            </div>
+
+            <!-- HERO SECTION -->
+            <section class="landing-hero">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="ph ph-lightning"></i> Campus Issue Resolution Platform
+                    </div>
+                    <h1 class="hero-title">
+                        Campus Issue?<br>
+                        <span class="hero-gradient">Ping It. Solved.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        The fastest way to report, track, and resolve campus infrastructure problems.
+                        From broken WiFi to plumbing issues — one platform, zero hassle.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn-hero-primary" onclick="showView('viewStudentLogin')">
+                            <i class="ph ph-student"></i> Get Started as Student
+                        </button>
+                        <button class="btn-hero-secondary"
+                            onclick="document.getElementById('landing-features').scrollIntoView({behavior:'smooth'})">
+                            <i class="ph ph-arrow-down"></i> Explore Features
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <img src="images/happy-student.jpg" alt="Happy Student using PingIt" class="hero-image" />
+                </div>
+            </section>
+
+
+            <!-- FEATURES SECTION -->
+            <section class="landing-features" id="landing-features">
+                <div class="section-header">
+                    <h2 class="section-title">Everything you need to <span class="hero-gradient">fix campus
+                            issues</span></h2>
+                    <p class="section-subtitle">A complete platform for reporting, tracking, and resolving
+                        infrastructure problems.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: rgba(59, 130, 246, 0.15); color: #3b82f6">
+                            <i class="ph ph-paper-plane-right"></i>
+                        </div>
+                        <h3>Instant Reporting</h3>
+                        <p>Submit complaints in seconds with category selection, priority levels, and image uploads.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: rgba(16, 185, 129, 0.15); color: #10b981">
+                            <i class="ph ph-chart-line-up"></i>
+                        </div>
+                        <h3>Real-Time Tracking</h3>
+                        <p>Follow your complaint through every stage — from submitted to assigned to resolved.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: rgba(139, 92, 246, 0.15); color: #8b5cf6">
+                            <i class="ph ph-bell-ringing"></i>
+                        </div>
+                        <h3>Smart Notifications</h3>
+                        <p>Get instant toast alerts when your complaint status changes or staff is assigned.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b">
+                            <i class="ph ph-users-three"></i>
+                        </div>
+                        <h3>Staff Assignment</h3>
+                        <p>Admins can assign complaints to the right team — IT, plumbing, electrical, and more.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: rgba(14, 165, 233, 0.15); color: #0ea5e9">
+                            <i class="ph ph-chart-pie-slice"></i>
+                        </div>
+                        <h3>Powerful Analytics</h3>
+                        <p>Data-driven insights with charts showing resolution rates, hotspot areas, and trends.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon" style="background: rgba(236, 72, 153, 0.15); color: #ec4899">
+                            <i class="ph ph-star"></i>
+                        </div>
+                        <h3>Feedback System</h3>
+                        <p>Rate resolutions and leave feedback to help improve campus maintenance quality.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- HOW IT WORKS -->
+            <section class="landing-how-it-works">
+                <div class="section-header">
+                    <h2 class="section-title">How <span class="hero-gradient">PingIt</span> works</h2>
+                    <p class="section-subtitle">Three simple steps to a better campus experience.</p>
+                </div>
+                <div class="how-steps">
+                    <div class="how-step">
+                        <div class="step-number">01</div>
+                        <div class="step-icon"><i class="ph ph-megaphone"></i></div>
+                        <h3>Report an Issue</h3>
+                        <p>Select a category, describe the problem, set priority, and submit. It takes less than 30
+                            seconds.</p>
+                    </div>
+                    <div class="step-connector"><i class="ph ph-arrow-right"></i></div>
+                    <div class="how-step">
+                        <div class="step-number">02</div>
+                        <div class="step-icon"><i class="ph ph-user-gear"></i></div>
+                        <h3>Admin Assigns Staff</h3>
+                        <p>Campus administrators review, prioritize, and assign the right team to handle your issue.</p>
+                    </div>
+                    <div class="step-connector"><i class="ph ph-arrow-right"></i></div>
+                    <div class="how-step">
+                        <div class="step-number">03</div>
+                        <div class="step-icon"><i class="ph ph-check-circle"></i></div>
+                        <h3>Issue Resolved</h3>
+                        <p>Get notified when your issue is fixed. Rate the resolution and help improve campus
+                            maintenance.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TESTIMONIALS -->
+            <section class="landing-testimonials">
+                <div class="section-header">
+                    <h2 class="section-title">Loved by <span class="hero-gradient">students & admins</span></h2>
+                    <p class="section-subtitle">Here's what the campus community has to say.</p>
+                </div>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Reported a broken AC in our classroom and it was fixed within 3
+                            hours. This platform is a game-changer for campus life!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background:#3b82f6"><i class="ph ph-student"></i>
+                            </div>
+                            <div>
+                                <div class="testimonial-name">Student</div>
+                                <div class="testimonial-role">3rd Year, CSE</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="testimonial-text">"As a hostel warden, I can now see all complaints in one dashboard
+                            and assign teams instantly. Reduced our response time by 60%."</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background:#10b981"><i
+                                    class="ph ph-shield-check"></i></div>
+                            <div>
+                                <div class="testimonial-name">Admin</div>
+                                <div class="testimonial-role">Hostel Admin</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonial-stars">
+                            <i class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i><i class="ph-fill ph-star"></i><i
+                                class="ph-fill ph-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The analytics dashboard helps us identify recurring problems. We
+                            proactively fixed the WiFi router before more students reported it!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar" style="background:#8b5cf6"><i
+                                    class="ph ph-desktop-tower"></i></div>
+                            <div>
+                                <div class="testimonial-name">IT Admin</div>
+                                <div class="testimonial-role">Infrastructure Team</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA SECTION -->
+            <section class="landing-cta">
+                <div class="cta-content">
+                    <h2 class="cta-title">Ready to make campus life better?</h2>
+                    <p class="cta-subtitle">Join PingIt today and start resolving issues faster than ever.</p>
+                    <div class="cta-role-cards">
+                        <div class="cta-role-card" onclick="showView('viewStudentLogin')">
+                            <div class="cta-role-icon" style="color: #3b82f6"><i class="ph ph-student"></i></div>
+                            <h3>I'm a Student</h3>
+                            <p>Report issues, track progress, give feedback</p>
+                            <div class="cta-role-btn student">Get Started <i class="ph ph-arrow-right"></i></div>
+                        </div>
+                        <div class="cta-role-card" onclick="showView('viewAdminLogin')">
+                            <div class="cta-role-icon" style="color: #10b981"><i class="ph ph-shield-check"></i></div>
+                            <h3>I'm an Admin</h3>
+                            <p>Manage complaints, assign teams, view analytics</p>
+                            <div class="cta-role-btn admin">Admin Login <i class="ph ph-arrow-right"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="landing-footer">
+                <div class="footer-content">
+                    <div class="footer-brand">
+                        <img src="/images/logo.svg" alt="PingIt" style="width:32px;height:32px">
+                        <span>PingIt</span>
+                    </div>
+                    <p class="footer-text">© 2026 PingIt — Campus Issue? Ping It. Solved.</p>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <!-- ========== STUDENT LOGIN ========== -->
+    <div class="view" id="viewStudentLogin">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-icon"><i class="ph ph-student"></i></div>
+                <div class="auth-header">
+                    <h2 class="gradient-text">Student Login</h2>
+                    <p>Sign in to report and track campus issues</p>
+                </div>
+                <form id="studentLoginForm" onsubmit="handleLogin(event, 'student')">
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="form-control" id="studentLoginEmail" placeholder="you@campus.edu"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" id="studentLoginPassword" placeholder="••••••••"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="ph ph-rocket-launch"></i>
+                        Sign In as Student</button>
+                </form>
+                <div class="auth-link">Don't have an account? <a onclick="showView('viewStudentRegister')">Register
+                        here</a></div>
+                <div class="auth-link" style="margin-top:0.5rem"><a onclick="showView('viewLanding')"><i
+                            class="ph ph-arrow-left"></i> Back to role
+                        selection</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== STUDENT REGISTER ========== -->
+    <div class="view" id="viewStudentRegister">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-icon"><i class="ph ph-sparkle"></i></div>
+                <div class="auth-header">
+                    <h2 class="gradient-text">Student Registration</h2>
+                    <p>Create your student account</p>
+                </div>
+                <form id="studentRegForm" onsubmit="handleRegister(event, 'student')">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" class="form-control" id="studentRegName" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" class="form-control" id="studentRegEmail" placeholder="you@campus.edu"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" id="studentRegPassword"
+                            placeholder="Min 6 characters" required minlength="6">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"><i class="ph ph-magic-wand"></i>
+                        Create Student Account</button>
+                </form>
+                <div class="auth-link">Already have an account? <a onclick="showView('viewStudentLogin')">Sign in</a>
+                </div>
+                <div class="auth-link" style="margin-top:0.5rem"><a onclick="showView('viewLanding')"><i
+                            class="ph ph-arrow-left"></i> Back to role
+                        selection</a></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN LOGIN ========== -->
+    <div class="view" id="viewAdminLogin">
+        <div class="auth-container">
+            <div class="auth-card" style="border-top:none;overflow:hidden">
+                <div
+                    style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(135deg, #10b981, #06b6d4)">
+                </div>
+                <div class="auth-icon" style="background:linear-gradient(135deg, #10b981, #06b6d4)"><i
+                        class="ph ph-shield-check"></i></div>
+                <div class="auth-header">
+                    <h2 style="color:#10b981">Admin Login</h2>
+                    <p>Access the maintenance management panel</p>
+                </div>
+                <form id="adminLoginForm" onsubmit="handleLogin(event, 'admin')">
+                    <div class="form-group">
+                        <label>Admin Email</label>
+                        <input type="email" class="form-control" id="adminLoginEmail" placeholder="admin@campus.edu"
+                            required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" class="form-control" id="adminLoginPassword" placeholder="••••••••"
+                            required>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-block btn-lg"><i class="ph ph-shield-check"></i>
+                        Sign In as Admin</button>
+                </form>
+                <div class="auth-link" style="margin-top:0.5rem"><a onclick="showView('viewLanding')"><i
+                            class="ph ph-arrow-left"></i> Back to role
+                        selection</a></div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========== PROFILE PAGE ========== -->
+    <div class="view" id="viewProfile">
+        <div class="main-content" style="max-width:700px">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-user-circle"></i> My Profile</h1>
+                    <div class="subtitle">Your account information</div>
+                </div>
+                <button class="btn btn-secondary" onclick="navigateToDashboard()"><i class="ph ph-arrow-left"></i>
+                    Back</button>
+            </div>
+            <div class="glass-card" style="text-align:center;padding:2.5rem">
+                <div id="profileAvatar"
+                    style="width:90px;height:90px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:2.5rem;font-weight:700;margin:0 auto 1.5rem;box-shadow:0 0 40px rgba(99,102,241,0.3)">
+                </div>
+                <h2 id="profileName" style="margin-bottom:0.3rem"></h2>
+                <div id="profileRole" style="margin-bottom:1.5rem"></div>
+                <div style="text-align:left;max-width:400px;margin:0 auto">
+                    <div class="glass-card" style="margin-bottom:1rem;padding:1rem 1.2rem">
+                        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.3rem">📧 Email Address
+                        </div>
+                        <div id="profileEmail" style="font-weight:500"></div>
+                    </div>
+                    <div class="glass-card" style="margin-bottom:1rem;padding:1rem 1.2rem">
+                        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.3rem">🆔 User ID</div>
+                        <div id="profileId" style="font-weight:500;font-size:0.85rem;word-break:break-all"></div>
+                    </div>
+                    <div class="glass-card" style="margin-bottom:1rem;padding:1rem 1.2rem">
+                        <div style="font-size:0.8rem;color:var(--text-muted);margin-bottom:0.3rem"><i
+                                class="ph ph-chart-bar"></i> Account Stats
+                        </div>
+                        <div id="profileStats" style="font-weight:500"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== STUDENT DASHBOARD ========== -->
+    <div class="view" id="viewStudentDashboard">
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-chart-bar"></i> Dashboard</h1>
+                    <div class="subtitle">Your complaint overview</div>
+                </div>
+                <button class="btn btn-primary" onclick="showView('viewSubmitComplaint')"><i class="ph ph-plus"></i> New
+                    Complaint</button>
+            </div>
+            <div class="stats-grid" id="studentStats"></div>
+            <h3 style="margin-bottom:1rem">Recent Complaints</h3>
+            <div class="complaints-list" id="studentRecentComplaints"></div>
+        </div>
+    </div>
+
+    <!-- ========== SUBMIT COMPLAINT ========== -->
+    <div class="view" id="viewSubmitComplaint">
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-calendar-plus"></i> Report an Issue</h1>
+                    <div class="subtitle">Help us improve campus infrastructure</div>
+                </div>
+                <button class="btn btn-secondary" onclick="navigateToDashboard()"><i class="ph ph-arrow-left"></i>
+                    Back</button>
+            </div>
+            <div class="complaint-form glass-card">
+                <form id="complaintForm" onsubmit="handleSubmitComplaint(event)">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <div class="category-grid">
+                            <div class="category-option"><input type="radio" name="category" id="catWifi" value="wifi"
+                                    required><label for="catWifi"><i class="ph ph-wifi-high cat-icon"></i>WiFi</label>
+                            </div>
+                            <div class="category-option"><input type="radio" name="category" id="catWashroom"
+                                    value="washroom"><label for="catWashroom"><i
+                                        class="ph ph-drop cat-icon"></i>Washroom</label></div>
+                            <div class="category-option"><input type="radio" name="category" id="catClassroom"
+                                    value="classroom"><label for="catClassroom"><i
+                                        class="ph ph-chalkboard cat-icon"></i>Classroom</label></div>
+                            <div class="category-option"><input type="radio" name="category" id="catElectrical"
+                                    value="electrical"><label for="catElectrical"><i
+                                        class="ph ph-lightbulb cat-icon"></i>Electrical</label></div>
+                            <div class="category-option"><input type="radio" name="category" id="catPlumbing"
+                                    value="plumbing"><label for="catPlumbing"><i
+                                        class="ph ph-wrench cat-icon"></i>Plumbing</label></div>
+                            <div class="category-option"><input type="radio" name="category" id="catOther"
+                                    value="other"><label for="catOther"><i
+                                        class="ph ph-clipboard-text cat-icon"></i>Other</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><label>Location</label><input type="text" class="form-control"
+                                id="complaintLocation" placeholder="e.g. Block A, Room 203" required></div>
+                        <div class="form-group"><label>Priority</label>
+                            <select class="form-control" id="complaintPriority">
+                                <option value="low">Low Priority</option>
+                                <option value="medium" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group"><label>Description</label><textarea class="form-control" id="complaintDesc"
+                            placeholder="Describe the issue in detail..." required></textarea></div>
+                    <div class="form-group">
+                        <label>Upload Photo (optional)</label>
+                        <div class="file-upload" id="fileUploadArea">
+                            <div class="upload-icon"><i class="ph ph-camera"></i></div>
+                            <div class="upload-text">Click or drag to upload</div>
+                            <div class="upload-hint">JPG, PNG up to 5MB</div>
+                            <input type="file" id="complaintImage" accept="image/*" onchange="previewFile(this)">
+                        </div>
+                        <div class="file-preview" id="filePreview"></div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block btn-lg"><i
+                            class="ph ph-paper-plane-right"></i> Submit Complaint</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== MY COMPLAINTS ========== -->
+    <div class="view" id="viewMyComplaints">
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-list-dashes"></i> My Complaints</h1>
+                    <div class="subtitle">Track your reported issues</div>
+                </div>
+                <button class="btn btn-primary" onclick="showView('viewSubmitComplaint')"><i class="ph ph-plus"></i> New
+                    Complaint</button>
+            </div>
+            <div class="filter-bar">
+                <input class="search-input" id="studentSearch" placeholder="Search complaints..."
+                    oninput="filterStudentComplaints()">
+                <button class="filter-chip active" data-filter="all" onclick="setStudentFilter(this,'all')">All</button>
+                <button class="filter-chip" data-filter="pending"
+                    onclick="setStudentFilter(this,'pending')">Pending</button>
+                <button class="filter-chip" data-filter="in_progress" onclick="setStudentFilter(this,'in_progress')">In
+                    Progress</button>
+                <button class="filter-chip" data-filter="resolved"
+                    onclick="setStudentFilter(this,'resolved')">Resolved</button>
+            </div>
+            <div class="complaints-list" id="myComplaintsList"></div>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN DASHBOARD ========== -->
+    <div class="view" id="viewAdminDashboard">
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-squares-four"></i> Admin Dashboard</h1>
+                    <div class="subtitle">Campus maintenance overview</div>
+                </div>
+            </div>
+            <div class="stats-grid" id="adminStats"></div>
+            <div class="charts-grid" id="adminCharts"></div>
+            <h3 style="margin-bottom:1rem">Recent Complaints</h3>
+            <div class="complaints-list" id="adminRecentComplaints"></div>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN ALL COMPLAINTS ========== -->
+    <div class="view" id="viewAdminComplaints">
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-files"></i> All Complaints</h1>
+                    <div class="subtitle">Manage and assign campus issues</div>
+                </div>
+            </div>
+            <div class="filter-bar">
+                <input class="search-input" id="adminSearch" placeholder="Search complaints..."
+                    oninput="filterAdminComplaints()">
+                <button class="filter-chip active" data-filter="all" onclick="setAdminFilter(this,'all')">All</button>
+                <button class="filter-chip" data-filter="pending"
+                    onclick="setAdminFilter(this,'pending')">Pending</button>
+                <button class="filter-chip" data-filter="in_progress" onclick="setAdminFilter(this,'in_progress')">In
+                    Progress</button>
+                <button class="filter-chip" data-filter="resolved"
+                    onclick="setAdminFilter(this,'resolved')">Resolved</button>
+            </div>
+            <div class="complaints-list" id="adminComplaintsList"></div>
+        </div>
+    </div>
+
+    <!-- ========== ADMIN ANALYTICS ========== -->
+    <div class="view" id="viewAnalytics">
+        <div class="main-content">
+            <div class="page-header">
+                <div>
+                    <h1><i class="ph ph-trend-up"></i> Analytics</h1>
+                    <div class="subtitle">Data-driven campus insights</div>
+                </div>
+            </div>
+            <div class="stats-grid" id="analyticsStats"></div>
+            <div class="charts-grid" id="analyticsCharts"></div>
+        </div>
+    </div>
+
+    <!-- ========== COMPLAINT DETAIL MODAL ========== -->
+    <div class="modal-overlay" id="complaintModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modalTitle">Complaint Details</h3>
+                <button class="modal-close" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ========== FEEDBACK MODAL ========== -->
+    <div class="modal-overlay" id="feedbackModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Rate Resolution</h3>
+                <button class="modal-close" onclick="closeFeedbackModal()">✕</button>
+            </div>
+            <div style="text-align:center">
+                <p style="color:var(--text-secondary);margin-bottom:1rem">How satisfied are you with the resolution?</p>
+                <div class="feedback-stars" id="feedbackStars"></div>
+                <div class="form-group" style="margin-top:1rem">
+                    <textarea class="form-control" id="feedbackComment"
+                        placeholder="Additional comments (optional)"></textarea>
+                </div>
+                <button class="btn btn-primary btn-block" onclick="submitFeedback()">Submit Feedback</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/supabase-config.js"></script>
+    <script src="/js/utils.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/student.js"></script>
+    <script src="/js/admin.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+
+</html>
