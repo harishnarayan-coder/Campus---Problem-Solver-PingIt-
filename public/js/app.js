@@ -19,6 +19,17 @@ const VIEW_TO_ROUTE = {};
 Object.entries(ROUTE_MAP).forEach(([hash, viewId]) => VIEW_TO_ROUTE[viewId] = hash);
 
 function showView(viewId) {
+    // Role-Based Access Control (RBAC) routing check
+    if (currentUser && !AUTH_VIEWS.includes(viewId)) {
+        if (currentUser.role === 'admin' && ['viewStudentDashboard', 'viewSubmitComplaint', 'viewMyComplaints'].includes(viewId)) {
+            if (typeof showToast === 'function') showToast('Admins cannot access student pages.', 'error');
+            viewId = 'viewAdminDashboard';
+        } else if (currentUser.role === 'student' && ['viewAdminDashboard', 'viewAdminComplaints', 'viewAnalytics'].includes(viewId)) {
+            if (typeof showToast === 'function') showToast('Students cannot access admin pages.', 'error');
+            viewId = 'viewStudentDashboard';
+        }
+    }
+
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     const view = document.getElementById(viewId);
     if (view) view.classList.add('active');

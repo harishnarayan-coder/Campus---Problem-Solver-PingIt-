@@ -104,3 +104,41 @@ CREATE INDEX IF NOT EXISTS idx_complaints_status ON complaints(status);
 CREATE INDEX IF NOT EXISTS idx_complaints_category ON complaints(category);
 CREATE INDEX IF NOT EXISTS idx_complaints_created_at ON complaints(created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_feedback_complaint_id ON feedback(complaint_id);
+
+-- ====================================================
+-- TRIGGERS
+-- ====================================================
+
+-- Fix trigger to map user metadata accurately when signing up.
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+AS $function$
+BEGIN
+  INSERT INTO public.profiles (id, full_name, email, role)
+  VALUES (
+    NEW.id,
+    COALESCE(NEW.raw_user_meta_data->>'full_name', split_part(NEW.email, '@', 1)),
+    NEW.email,
+    COALESCE(NEW.raw_user_meta_data->>'role', 'student')
+  );
+  
+  -- Auto confirm email for testing
+  UPDATE auth.users SET email_confirmed_at = NOW() WHERE id = NEW.id;
+  
+  RETURN NEW;
+END;
+$function$;
+
+-- Drop trigger if it already exists, so we can re-add it cleanly
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+
+-- Backfill missing profiles for existing users missing them:
+-- INSERT INTO public.profiles (id, full_name, email, role)
+-- SELECT u.id, COALESCE(u.raw_user_meta_data->>'full_name', split_part(u.email, '@', 1)), u.email, 'student'
+-- FROM auth.users u LEFT JOIN public.profiles p ON u.id = p.id WHERE p.id IS NULL;
