@@ -22,13 +22,8 @@ async function handleLogin(e, role) {
             hideLoading();
             showToast(`This account is registered as ${demoUser.role}, not ${role}`, 'error');
         } else {
-            // Auto-register in demo mode
-            currentUser = { id: 'demo-' + Date.now(), email, full_name: email.split('@')[0], role };
-            DEMO_USERS[email] = currentUser;
-            sessionStorage.setItem('demo_user', JSON.stringify(currentUser));
             hideLoading();
-            showToast(`Welcome, ${currentUser.full_name}!`, 'success');
-            onAuthSuccess();
+            showToast(`Account not found. Please register first.`, 'error');
         }
         return;
     }
